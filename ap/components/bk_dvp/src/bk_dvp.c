@@ -209,6 +209,8 @@ static bk_err_t dvp_camera_init_device(dvp_driver_handle_t *handle)
     bk_dvp_config_t *config = handle->config;
     const dvp_sensor_config_t *sensor = handle->sensor;
 
+    LOGE("dvp init cfg=%dx%d def_ppi=%#x cap=%#x\r\n", config->width, config->height,
+         (unsigned)sensor->def_ppi, (unsigned)sensor->ppi_cap);
     if (config->width != (sensor->def_ppi >> 16) ||
         config->height != (sensor->def_ppi & 0xFFFF))
     {
@@ -1230,7 +1232,7 @@ bk_err_t dvp_camera_yuv_buf_config_init(dvp_driver_handle_t *handle)
     yuv_mode_config.yuv_mode_cfg.vsync = sensor->vsync;
     yuv_mode_config.yuv_mode_cfg.hsync = sensor->hsync;
 
-    LOGD("%s, %d-%d, fmt:%X\r\n", __func__, config->width, config->height, config->img_format);
+    LOGE("yuv_buf_cfg %dx%d fmt=%X\r\n", config->width, config->height, config->img_format);
 
     switch (sensor->fmt)
     {
@@ -1640,7 +1642,7 @@ bk_err_t bk_dvp_open(camera_handle_t *handle, bk_dvp_config_t *cfg, const bk_dvp
     ret = dvp_camera_init(dvp_handle);
     if (ret != BK_OK)
     {
-        LOGD("%s, %d\r\n", __func__, __LINE__);
+        LOGE("dvp open step1 (camera_init) ret=%d\r\n", ret);
         goto error;
     }
 
@@ -1667,7 +1669,7 @@ bk_err_t bk_dvp_open(camera_handle_t *handle, bk_dvp_config_t *cfg, const bk_dvp
 
     if (ret != BK_OK)
     {
-        LOGD("%s, %d\r\n", __func__, __LINE__);
+        LOGE("dvp open step2 (mode init) ret=%d\r\n", ret);
         goto error;
     }
 
